@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buat Ikon Faith Notes</title>
+</head>
+<body style="font-family:sans-serif;background:#EDE7F6;color:#2E1A47;text-align:center;padding:32px 16px;">
+  <h2>Ikon Faith Notes</h2>
+  <p style="font-size:14px;">Ketuk 2 tombol di bawah ini satu per satu untuk mengunduh ikon:</p>
+  <button onclick="dl(192)" style="display:block;width:100%;max-width:280px;margin:14px auto;padding:14px;border:none;border-radius:14px;background:#7E57C2;color:#fff;font-size:15px;font-weight:bold;">1. Download icon-192.png</button>
+  <button onclick="dl(512)" style="display:block;width:100%;max-width:280px;margin:14px auto;padding:14px;border:none;border-radius:14px;background:#5E35B1;color:#fff;font-size:15px;font-weight:bold;">2. Download icon-512.png</button>
+  <script>
+    function dl(size) {
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      const ctx = c.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, "#9575CD");
+      grad.addColorStop(1, "#5E35B1");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, size, size);
+
+      const s = size / 512;
+      ctx.fillStyle = "#FFD54F";
+      ctx.fillRect(236 * s, 76 * s, 40 * s, 150 * s);
+      ctx.fillRect(190 * s, 118 * s, 132 * s, 38 * s);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(106 * s, 250 * s, 300 * s, 165 * s, 26 * s);
+      } else {
+        ctx.rect(106 * s, 250 * s, 300 * s, 165 * s);
+      }
+      ctx.fill();
+
+      ctx.strokeStyle = "#7E57C2";
+      ctx.lineWidth = 12 * s;
+      ctx.beginPath();
+      ctx.moveTo(256 * s, 266 * s);
+      ctx.lineTo(256 * s, 398 * s);
+      ctx.stroke();
+
+      const a = document.createElement("a");
+      a.download = "icon-" + size + ".png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+    }
+  </script>
+</body>
+</html>
